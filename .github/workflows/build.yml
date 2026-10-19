@@ -1,0 +1,25 @@
+name: Compilar Amtech EQ
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar
+        run: cmake -B build -G "Visual Studio 17 2022" -A x64
+
+      - name: Compilar
+        run: cmake --build build --config Release --target AmtechEQ_VST3 AmtechEQ_Standalone
+
+      - name: Guardar o plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: AmtechEQ-windows
+          path: |
+            build/AmtechEQ_artefacts/Release/VST3/
+            build/AmtechEQ_artefacts/Release/Standalone/
